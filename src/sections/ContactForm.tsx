@@ -1,6 +1,7 @@
 import { useRef, useState, type FormEvent } from 'react'
 import { footer } from '../content/site.ts'
 import {
+  ACCEPTED,
   MAX_ATTACHMENT_MB,
   contactFields,
   getAttachments,
@@ -12,8 +13,6 @@ import {
 import styles from './ContactForm.module.css'
 
 type Status = 'idle' | 'sending' | 'sent' | 'failed'
-
-const ACCEPTED = 'image/*,.pdf,.ai,.eps,.psd,.zip,.doc,.docx,.ppt,.pptx'
 
 function describe(files: File[]) {
   if (files.length === 0) return `Adjuntar logo, brief o fotos · máx. ${MAX_ATTACHMENT_MB} MB`
@@ -27,25 +26,27 @@ export function ContactForm() {
   const [errors, setErrors] = useState<ContactErrors>({})
   const [files, setFiles] = useState<File[]>([])
 
+  /** Muestra los errores, lleva el foco al primero y dice si había alguno. */
+  const showErrors = (found: ContactErrors) => {
+    setErrors(found)
+    const invalid = contactFields.find((field) => found[field])
+    if (!invalid) return false
+    setStatus('idle')
+    ;(form.current!.elements.namedItem(invalid) as HTMLElement).focus()
+    return true
+  }
+
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     if (status === 'sending') return
 
-    const element = event.currentTarget
-    const data = new FormData(element)
-    const found = validateContact(data)
-    setErrors(found)
-    const invalid = contactFields.find((field) => found[field])
-    if (invalid) {
-      setStatus('idle')
-      ;(element.elements.namedItem(invalid) as HTMLElement).focus()
-      return
-    }
+    const data = new FormData(form.current!)
+    if (showErrors(validateContact(data))) return
 
     setStatus('sending')
     try {
-      await sendContact(data)
-      element.reset()
+      if (showErrors(await sendContact(data))) return
+      form.current!.reset()
       setFiles([])
       setStatus('sent')
     } catch (error) {

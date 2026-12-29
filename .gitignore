@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Correo y contraseña del formulario
+/contacto-config.php

@@ -29,14 +29,44 @@ Los proyectos usan `image: { src, alt }` dentro de cada elemento de `projects.it
 
 ## Formulario de contacto
 
-Copia `.env.example` a `.env.local` y pon en `VITE_CONTACT_ENDPOINT` la dirección que recibe los
-mensajes. Sin ella, el formulario muestra un error al enviar.
+El formulario envía los mensajes a `contacto.php`, que los reenvía por correo con sus archivos. Se
+publica junto con el resto del sitio y necesita un hosting con PHP 7.4 o posterior. Para activarlo
+en cPanel:
 
-- Se envía un `POST` `multipart/form-data` con `nombre`, `contacto`, `mensaje` y `archivos`
-  (cero o más, 10 MB en total).
-- El servicio debe responder con un código 2xx y permitir el dominio del sitio por CORS.
-- Vite lee la variable al compilar: si cambia, hay que volver a ejecutar `npm run build`.
-- La validación del navegador no protege al servidor: valida ahí también los datos y los archivos.
+1. En Cuentas de correo electrónico, crea la cuenta que enviará los mensajes; por ejemplo,
+   `web@tudominio.com`.
+2. Copia `contacto-config.ejemplo.php` como `contacto-config.php` y escribe ahí esa cuenta, su
+   contraseña y la dirección que recibirá los mensajes. Git ignora la copia.
+3. En el Administrador de archivos, súbela a la carpeta que contiene a `public_html`, no adentro.
+   Ahí nadie puede abrirla desde la web ni se pierde al actualizar el sitio.
+4. Publica el sitio y manda un mensaje de prueba con un archivo.
+
+Si la página dice que no pudo enviar el mensaje, busca `contacto.php:` en el archivo `error_log` de
+`public_html` o, según el hosting, en la carpeta `logs` de tu cuenta:
+
+| El registro dice | Qué hacer |
+| --- | --- |
+| `falta el archivo …` | Sube `contacto-config.php` a la ruta que indica la línea |
+| `Invalid address: (to)` | Falta el correo en `para` o está mal escrito |
+| `Could not authenticate` | Revisa `usuario` y `clave` |
+| `did not match expected` | El certificado no es de tu dominio: pon en `servidor` el nombre que da cPanel en Cuentas de correo electrónico › Conectar dispositivos |
+| `Could not connect to SMTP host` | Revisa `servidor` y `puerto`; si usas 465, prueba con 587 |
+
+Acepta hasta 10 archivos y 10 MB en total, y 10 mensajes por hora desde una misma conexión. Las
+reglas están en `public/contacto.php` y en `src/lib/contact.ts`: cámbialas en los dos.
+`public/.user.ini` ajusta los límites de PHP a esa medida; si el hosting lo ignora y rechaza
+archivos más ligeros, cambia `upload_max_filesize` y `post_max_size` desde cPanel.
+
+`npm run dev` no ejecuta PHP, así que ahí el envío siempre falla. Para probarlo en tu computadora,
+deja `contacto-config.php` en la raíz del proyecto y usa:
+
+```bash
+npm run build
+php -d upload_max_filesize=10M -d post_max_size=12M -S localhost:8000 -t dist
+```
+
+`public/phpmailer/` es [PHPMailer](https://github.com/PHPMailer/PHPMailer) 7.5.3 sin cambios. Para
+actualizarlo, reemplaza sus archivos por los de la carpeta `src/` de la versión nueva.
 
 ## Estructura
 
@@ -47,6 +77,7 @@ mensajes. Sin ella, el formulario muestra un error al enviar.
 | `src/components/` | Piezas que comparten varias secciones |
 | `src/hooks/`, `src/lib/` | Scroll, puntero, validación y envío del formulario |
 | `src/styles/` | Colores, tipografías y estilos base |
+| `public/` | Lo que se publica tal cual: ícono y envío del formulario |
 
 El diseño está medido a 1440 px de ancho. En CSS, `var(--u)` equivale a un píxel de ese diseño y
 crece con la ventana; `var(--ui)` hace lo mismo para textos y controles, pero nunca baja de 1 px.

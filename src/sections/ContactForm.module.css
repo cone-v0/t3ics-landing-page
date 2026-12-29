@@ -212,6 +212,11 @@
     grid-column: 1 / -1;
   }
 
+  /* El aviso de los archivos ocupa dos líneas. */
+  .message:has(.error) {
+    margin-bottom: 24px;
+  }
+
   .send {
     grid-template-columns: 1fr;
   }
