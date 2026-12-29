@@ -1,0 +1,49 @@
+.button {
+  display: inline-flex;
+  gap: calc(2 * var(--ui));
+  color: var(--white);
+  font: 400 calc(19 * var(--ui)) / 1 var(--font-display);
+  text-transform: uppercase;
+}
+
+.icon,
+.label {
+  display: grid;
+  place-items: center;
+  height: calc(36 * var(--ui));
+  background: var(--blue);
+}
+
+.icon {
+  width: calc(36 * var(--ui));
+  overflow: hidden;
+  font-size: calc(14.6 * var(--ui));
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.label {
+  padding: 0 calc(14 * var(--ui));
+}
+
+.button:hover .icon,
+.button:focus-visible .icon {
+  background: var(--orange);
+  color: var(--black);
+}
+
+.button:hover svg,
+.button:focus-visible svg {
+  animation: pass 0.45s var(--ease);
+}
+
+@keyframes pass {
+  45% {
+    translate: 160% 0;
+  }
+
+  46% {
+    translate: -160% 0;
+  }
+}

@@ -1,0 +1,222 @@
+.form {
+  --focus: var(--blue);
+
+  display: grid;
+  grid-template-columns: 228fr 42fr 269fr;
+  row-gap: calc(23 * var(--ui));
+  color: var(--black);
+  font-size: calc(15.4 * var(--ui));
+  letter-spacing: -0.012em;
+}
+
+.field {
+  position: relative;
+}
+
+.field:nth-child(2) {
+  grid-column: 3;
+}
+
+.field:has(.error) {
+  margin-bottom: calc(9 * var(--ui));
+}
+
+.field input:not([type='file']),
+.message {
+  background: var(--white);
+}
+
+.field input:not([type='file']),
+.field textarea {
+  display: block;
+  width: 100%;
+  padding: 0 calc(16.4 * var(--ui));
+  border: 0;
+  border-radius: 0;
+}
+
+.field input:not([type='file']) {
+  height: calc(41 * var(--ui));
+}
+
+.field ::placeholder {
+  color: var(--ink-muted);
+  opacity: 1;
+}
+
+.message {
+  grid-column: 1 / -1;
+}
+
+.field textarea {
+  height: calc(90 * var(--ui));
+  padding-block: calc(12 * var(--ui)) 0;
+  background: none;
+  line-height: 1.35;
+  resize: none;
+}
+
+/* El mensaje y sus adjuntos comparten panel, así que el marco los rodea a los dos. */
+.field input:not([type='file'])[aria-invalid='true'],
+.message:has(textarea[aria-invalid='true']) {
+  --focus: var(--orange);
+
+  outline: 2px solid var(--focus);
+}
+
+.field input:not([type='file']):focus-visible,
+.message:has(textarea:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 0;
+}
+
+.field textarea {
+  outline: none;
+}
+
+.attachment {
+  display: flex;
+  align-items: center;
+  gap: calc(12 * var(--ui));
+  height: calc(31 * var(--ui));
+  padding: 0 calc(17 * var(--ui)) calc(6 * var(--ui));
+  color: var(--ink-muted);
+  font-size: calc(12.5 * var(--ui));
+  letter-spacing: 0;
+}
+
+.attachment label {
+  display: flex;
+  align-items: center;
+  gap: calc(6 * var(--ui));
+  min-width: 0;
+  cursor: pointer;
+}
+
+.attachment label span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.attachment svg {
+  flex: none;
+  font-size: 1.05em;
+}
+
+.attachment label:hover,
+.attachment button {
+  color: var(--blue);
+}
+
+.attachment button {
+  text-decoration: underline;
+}
+
+.attachment input:focus-visible + label {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.error {
+  position: absolute;
+  top: calc(100% + 7px);
+  left: 0;
+  font-size: calc(12.5 * var(--ui));
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.send {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: calc(24 * var(--ui)) calc(20 * var(--ui));
+  padding: calc(4 * var(--ui)) 0 0 calc(43 * var(--ui));
+}
+
+.invitation {
+  grid-column: 1 / -1;
+  color: var(--ink-soft);
+  font-size: min(20 * var(--ui), 1.65vw);
+  line-height: 1.4;
+  letter-spacing: -0.0265em;
+}
+
+.submit {
+  height: calc(42 * var(--ui));
+  padding: 0 calc(24 * var(--ui));
+  background: var(--blue);
+  color: var(--white);
+  font-size: calc(14.6 * var(--ui));
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.submit:hover {
+  background: var(--orange);
+  color: var(--black);
+}
+
+.submit[aria-disabled='true'] {
+  background: var(--ink-soft);
+  color: var(--white);
+  cursor: progress;
+}
+
+.status {
+  font-size: calc(13.5 * var(--ui));
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+@media (width < 900px) {
+  .form {
+    row-gap: 26px;
+    font-size: 16px;
+  }
+
+  .field input:not([type='file']) {
+    height: 48px;
+  }
+
+  .field textarea {
+    height: 116px;
+  }
+
+  .attachment {
+    height: 40px;
+    font-size: 13px;
+  }
+
+  .send {
+    padding-left: 0;
+  }
+
+  .invitation {
+    font-size: 20px;
+  }
+
+  .submit {
+    height: 48px;
+    font-size: 16px;
+  }
+}
+
+@media (width < 600px) {
+  .field:nth-child(n) {
+    grid-column: 1 / -1;
+  }
+
+  .send {
+    grid-template-columns: 1fr;
+  }
+
+  .invitation br {
+    display: none;
+  }
+}

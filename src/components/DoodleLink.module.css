@@ -1,0 +1,96 @@
+.link {
+  --size: calc(29.3 * var(--ui));
+  --gap: calc(10 * var(--ui));
+  --box: calc(31 * var(--ui));
+  --line: calc(3 * var(--ui));
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap);
+  font-size: var(--size);
+  line-height: 1.2;
+  letter-spacing: -0.0225em;
+}
+
+.link[data-size='small'] {
+  --size: calc(18.9 * var(--ui));
+  --gap: calc(9 * var(--ui));
+  --box: calc(21 * var(--ui));
+  --line: calc(2.6 * var(--ui));
+
+  letter-spacing: -0.017em;
+}
+
+.link[data-size='small'] .icon {
+  margin-top: calc(-2 * var(--ui));
+}
+
+.label {
+  position: relative;
+  white-space: nowrap;
+}
+
+.smile {
+  position: absolute;
+  top: calc(100% - 1 * var(--ui));
+  left: 1%;
+  width: 95%;
+  height: calc(14.5 * var(--ui));
+  color: var(--blue);
+  stroke-width: var(--line);
+  overflow: visible;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: var(--box);
+  height: var(--box);
+  background: var(--blue);
+  color: var(--white);
+  font-size: calc(var(--box) * 0.56);
+  letter-spacing: 0;
+  transition:
+    background-color 0.25s,
+    color 0.25s;
+}
+
+.link:hover .icon,
+.link:focus-visible .icon {
+  background: var(--orange);
+  color: var(--black);
+}
+
+.link:hover .icon svg {
+  animation: nudge 0.5s var(--ease);
+}
+
+.link:hover .smile {
+  animation: draw 0.5s var(--ease);
+}
+
+@keyframes nudge {
+  50% {
+    translate: 22% 0;
+  }
+}
+
+.link[data-arrow='down']:hover .icon svg {
+  animation-name: nudge-down;
+}
+
+@keyframes nudge-down {
+  50% {
+    translate: 0 22%;
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(-10px 100% -10px -10px);
+  }
+
+  to {
+    clip-path: inset(-10px -10px -10px -10px);
+  }
+}

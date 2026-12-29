@@ -1,0 +1,19 @@
+/* Bebas Neue y Montserrat: licencia SIL OFL. Icecream Rounded: dibujada para este sitio. */
+@font-face {
+  font-family: 'Bebas Neue';
+  src: url('../assets/fonts/bebas-neue.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Icecream Rounded';
+  src: url('../assets/fonts/icecream-rounded.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../assets/fonts/montserrat.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}

@@ -1,0 +1,26 @@
+.badge {
+  display: grid;
+  color: var(--black);
+}
+
+.badge svg {
+  grid-area: 1 / 1;
+  width: 100%;
+}
+
+.ring {
+  font: 400 14px / 1 var(--font-display);
+  text-transform: uppercase;
+  fill: currentColor;
+  animation: spin 16s linear infinite paused;
+}
+
+.badge[data-visible='true'] .ring {
+  animation-play-state: running;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

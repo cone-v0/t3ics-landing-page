@@ -1,0 +1,31 @@
+.button {
+  position: fixed;
+  z-index: 40;
+  right: var(--edge);
+  bottom: calc(17 * var(--ui));
+  display: grid;
+  place-items: center;
+  width: calc(50 * var(--ui));
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--orange);
+  box-shadow: 0 calc(4 * var(--ui)) calc(18 * var(--ui)) rgb(255 84 8 / 0.45);
+  color: var(--black);
+  font-size: calc(20 * var(--ui));
+  transition:
+    scale 0.35s var(--spring),
+    visibility 0.35s;
+}
+
+.button path {
+  stroke-width: 1.6;
+}
+
+.button[data-visible='false'] {
+  scale: 0;
+  visibility: hidden;
+}
+
+.button:hover {
+  scale: 1.1;
+}

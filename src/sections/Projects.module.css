@@ -1,0 +1,178 @@
+.projects {
+  --u: min(100vw / 1440, 100svh / 860);
+
+  position: relative;
+  background: var(--black);
+  color: var(--white);
+}
+
+.projects[data-stacked='true'] {
+  height: calc(100svh + (var(--count) - 1) * 80svh);
+}
+
+.stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(120 * var(--u)) var(--edge);
+}
+
+.projects[data-stacked='true'] .stage {
+  position: sticky;
+  top: 0;
+  justify-content: center;
+  height: 100svh;
+  padding: calc(69 * var(--u)) 0 0;
+  overflow: hidden;
+}
+
+.lead {
+  font-size: max(14px, 21.5 * var(--u));
+  line-height: 1.1163;
+  letter-spacing: -0.024em;
+  text-align: center;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  margin-top: calc(12.4 * var(--u));
+  padding-left: calc(2 * var(--u));
+  font-size: calc(105 * var(--u));
+  line-height: 0.85;
+  letter-spacing: -0.009em;
+}
+
+.rounded {
+  position: relative;
+  bottom: calc(10 * var(--u));
+  margin-left: calc(29 * var(--u));
+  font-size: calc(88 * var(--u));
+  letter-spacing: 0.003em;
+}
+
+.stack {
+  position: relative;
+  z-index: 0;
+  width: calc(720 * var(--u));
+  aspect-ratio: 7 / 4;
+  margin: calc(53 * var(--u)) 0 calc(38 * var(--u));
+}
+
+.projects[data-stacked='true'] .stack > li {
+  --level: 0;
+  --exit: 0;
+
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 0;
+  transform: translate3d(0, calc(var(--exit) * 92svh - var(--level) * 20.5 * var(--u)), 0)
+    scale(calc(1 - var(--level) * 0.0722));
+  will-change: transform;
+}
+
+.projects[data-stacked='false'] .stack {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 24px;
+  width: min(100%, 1100px);
+  aspect-ratio: auto;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 7 / 4;
+  border: calc(16 * var(--u)) solid;
+  overflow: hidden;
+}
+
+.card > svg,
+.card > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.caption {
+  position: absolute;
+  top: calc(16 * var(--u));
+  left: calc(18.6 * var(--u));
+  font-size: max(10px, 14.5 * var(--u));
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.name {
+  position: absolute;
+  inset: auto 0 calc(13.7 * var(--u));
+  font-size: calc(79.6 * var(--u));
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.badge {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  right: calc(36 * var(--u));
+  bottom: calc(36 * var(--u));
+  width: calc(108 * var(--u));
+}
+
+@media (width < 900px) and (orientation: portrait) {
+  .projects {
+    --u: min(100vw / 480, 100svh / 860);
+  }
+
+  .projects[data-stacked='true'] .stage {
+    padding-top: calc(44 * var(--u));
+  }
+
+  .title {
+    flex-direction: column;
+    align-items: center;
+    margin-top: calc(14 * var(--u));
+    font-size: calc(112 * var(--u));
+  }
+
+  .rounded {
+    bottom: 0;
+    margin: calc(4 * var(--u)) 0 0;
+    font-size: calc(76 * var(--u));
+    line-height: 1;
+  }
+
+  .stack {
+    width: calc(400 * var(--u));
+    aspect-ratio: 1;
+    margin: calc(56 * var(--u)) 0 calc(28 * var(--u));
+  }
+
+  .card {
+    aspect-ratio: 1;
+    border-width: calc(14 * var(--u));
+  }
+
+  .caption {
+    font-size: calc(17 * var(--u));
+  }
+
+  .badge {
+    right: 16px;
+    bottom: 16px;
+    width: min(92 * var(--u), 108px);
+  }
+}
+
+@media (width < 900px) {
+  .projects[data-stacked='false'] .badge {
+    display: none;
+  }
+}

@@ -1,0 +1,28 @@
+.mascot {
+  --turn: 0;
+
+  position: relative;
+  aspect-ratio: 588 / 796;
+  pointer-events: none;
+  user-select: none;
+}
+
+.mascot img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mascot .face,
+.mascot .stripes {
+  will-change: translate;
+}
+
+.mascot .face {
+  translate: calc(var(--turn) * 2.5%) 0;
+}
+
+.mascot .stripes {
+  translate: calc(var(--turn) * 1.25%) 0;
+}

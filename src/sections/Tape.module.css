@@ -1,0 +1,77 @@
+.anchor {
+  position: relative;
+  z-index: 2;
+  height: 0;
+}
+
+/*
+ * Todo va inclinado 30° para que las franjas y los bordes del mensaje queden
+ * paralelos a cualquier altura; el texto se endereza con la inclinación contraria.
+ * Va en un solo `transform` porque, al compilar, el minificador descarta `translate`
+ * y `rotate` si están en la misma regla.
+ */
+.tape {
+  position: absolute;
+  top: 0;
+  right: -80px;
+  left: -80px;
+  display: flex;
+  background: var(--orange);
+  transform: translateY(-50%) rotate(-1.3deg) skewX(-30deg);
+}
+
+.tape::before,
+.tape::after {
+  --stripe: calc(20.8 * var(--ui));
+
+  content: '';
+  flex: 1;
+  background: repeating-linear-gradient(
+    var(--from),
+    var(--black) 0 var(--stripe),
+    transparent var(--stripe) calc(2 * var(--stripe))
+  );
+}
+
+.tape::before {
+  --from: 270deg;
+
+  padding-left: calc(17 * var(--ui));
+}
+
+.tape::after {
+  --from: 90deg;
+}
+
+.message {
+  display: grid;
+  align-content: center;
+  height: calc(48 * var(--ui));
+  padding: 0 calc(59 * var(--ui)) calc(1.6 * var(--ui)) calc(43 * var(--ui));
+  font-size: calc(16 * var(--ui));
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transform: skewX(30deg);
+}
+
+.message a {
+  font-weight: 700;
+  border-bottom: 1.5px solid;
+}
+
+.message a:hover {
+  color: var(--white);
+}
+
+@media (width < 900px) {
+  .message {
+    width: calc(100vw - 84px);
+    height: auto;
+    padding: 12px 24px;
+    font-size: 14px;
+    line-height: 1.4;
+    text-align: center;
+    text-wrap: balance;
+    white-space: normal;
+  }
+}

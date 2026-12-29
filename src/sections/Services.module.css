@@ -1,0 +1,198 @@
+.services {
+  /* 110 px son los márgenes que ocupa la cabecera; 790, el alto del contenido. */
+  --u: min(100vw / 1440, (100svh - 110 * var(--ui)) / 790);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding-bottom: calc(0.9 * var(--u));
+  overflow-x: clip;
+}
+
+.eyebrow {
+  font-size: calc(27 * var(--u));
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  display: flex;
+  align-items: baseline;
+  margin-top: calc(9.9 * var(--u));
+  padding-left: calc(4 * var(--u));
+  font-size: calc(105 * var(--u));
+  line-height: 0.85;
+  letter-spacing: -0.009em;
+}
+
+.rounded {
+  position: relative;
+  bottom: calc(10 * var(--u));
+  margin-left: calc(28 * var(--u));
+  font-size: calc(88 * var(--u));
+  letter-spacing: 0;
+}
+
+.cards {
+  display: flex;
+  margin: calc(49 * var(--u)) 0 calc(38.9 * var(--u));
+}
+
+.card {
+  --turn: 1;
+  --size: 1;
+
+  display: flex;
+  flex-direction: column;
+  width: calc(298 * var(--u));
+  height: calc(496 * var(--u));
+  padding: calc(16 * var(--u));
+  text-align: center;
+  translate: var(--shift, 0) var(--drop);
+  rotate: calc(var(--angle) * var(--turn));
+  scale: var(--size);
+  transition:
+    rotate 0.45s var(--ease),
+    scale 0.45s var(--ease);
+}
+
+.card:nth-child(1) {
+  --angle: -4deg;
+  --shift: calc(1.9 * var(--u));
+  --drop: calc(14 * var(--u));
+}
+
+.card:nth-child(2) {
+  --angle: -1.2deg;
+  --drop: 0px;
+}
+
+.card:nth-child(3) {
+  --angle: 1.6deg;
+  --drop: calc(3.2 * var(--u));
+}
+
+.card:nth-child(4) {
+  --angle: 4deg;
+  --shift: calc(-1.7 * var(--u));
+  --drop: calc(19 * var(--u));
+}
+
+.caption {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: calc(17.2 * var(--u));
+}
+
+.caption h3 {
+  font-size: calc(46.9 * var(--u));
+  line-height: 0.8525;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.caption h3 span {
+  display: block;
+}
+
+.caption[data-lines='2'] h3 {
+  font-size: calc(41.35 * var(--u));
+}
+
+.caption p {
+  width: calc(230 * var(--u));
+  margin-top: calc(7.8 * var(--u));
+  font-size: calc(16 * var(--u));
+  line-height: 1.1875;
+  letter-spacing: -0.0215em;
+  text-wrap: balance;
+}
+
+@media (width >= 900px) and (hover: hover) {
+  .cards:has(.card:hover) .card:not(:hover) {
+    --turn: 1.25;
+    --size: 0.9;
+  }
+
+  .card:hover {
+    --turn: 0.5;
+    --size: 1.07;
+
+    z-index: 1;
+  }
+}
+
+@media (width < 900px) {
+  .services {
+    --u: min(100vw / 660, 1.15px);
+
+    min-height: 0;
+    padding: 88px 0 72px;
+  }
+
+  .eyebrow {
+    font-size: clamp(20px, 5.6vw, 27px);
+  }
+
+  .title {
+    padding: 0;
+    font-size: 14.5vw;
+  }
+
+  .rounded {
+    bottom: 0.1em;
+    margin-left: 0.32em;
+    font-size: 0.838em;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 36px 12px;
+    margin: 40px 0 56px;
+  }
+}
+
+@media (width < 600px) {
+  .services {
+    --u: clamp(0.9px, 100vw / 420, 1.15px);
+  }
+
+  .title {
+    flex-direction: column;
+    align-items: center;
+    font-size: min(29vw, 140px);
+  }
+
+  .rounded {
+    bottom: 0;
+    margin: 0.04em 0 0;
+    font-size: 0.68em;
+    line-height: 1;
+  }
+
+  /* Carrusel que se desliza con el dedo. */
+  .cards {
+    display: flex;
+    gap: 14px;
+    align-self: stretch;
+    margin: -8px 0 12px;
+    padding: 44px max(var(--edge), 50vw - 149 * var(--u)) 56px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .cards:focus-visible {
+    outline-offset: -3px;
+  }
+
+  .card {
+    flex: none;
+    scroll-snap-align: center;
+  }
+}

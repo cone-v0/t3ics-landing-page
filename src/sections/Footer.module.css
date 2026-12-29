@@ -1,0 +1,143 @@
+.footer {
+  padding: calc(42 * var(--ui)) var(--edge) 0;
+  color: var(--ink-soft);
+}
+
+.main {
+  display: grid;
+  grid-template-columns: 324.6fr 214.5fr 276.9fr 539fr 37fr;
+  grid-template-rows: auto 1fr;
+  min-height: calc(392 * var(--ui));
+}
+
+.question {
+  grid-column: 1 / 4;
+  padding-top: calc(6 * var(--ui));
+  font-size: calc(21.35 * var(--ui));
+  line-height: 1.3;
+  letter-spacing: -0.021em;
+}
+
+.logo {
+  grid-row: 2;
+  justify-self: start;
+  align-self: start;
+  width: calc(186.5 * var(--ui));
+  margin: calc(72.6 * var(--ui)) 0 0 11.1%;
+  color: var(--black);
+  transition: color 0.3s;
+}
+
+.logo:hover,
+.logo:focus-visible {
+  color: var(--blue);
+}
+
+.list {
+  grid-row: 2;
+  margin-top: calc(76 * var(--ui));
+  font-size: calc(15 * var(--ui));
+  line-height: 1.6;
+  letter-spacing: -0.008em;
+}
+
+.list h3 {
+  margin-bottom: calc(10 * var(--ui));
+  color: var(--ink-muted);
+}
+
+.list a:hover {
+  color: var(--blue);
+}
+
+.contact {
+  grid-column: 4;
+  grid-row: 1 / 3;
+}
+
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: calc(4 * var(--ui)) calc(24 * var(--ui));
+  padding: calc(15 * var(--ui)) calc(73.3 * var(--ui)) calc(15 * var(--ui)) 0;
+  border-top: 1px solid #b3b3b3;
+  color: var(--ink-muted);
+  font-size: calc(11.85 * var(--ui));
+  line-height: 1.3;
+  letter-spacing: 0.0235em;
+}
+
+.legal a {
+  text-decoration: underline;
+}
+
+@media (900px <= width < 1200px) {
+  .main {
+    grid-template-columns: 230fr 255fr 245fr 560fr 20fr;
+  }
+
+  .logo {
+    width: 13vw;
+    margin-left: 0;
+  }
+
+  .list {
+    font-size: clamp(13.5px, 1.45vw, 15px);
+  }
+}
+
+@media (width < 900px) {
+  .footer {
+    padding-top: 56px;
+  }
+
+  .main {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: none;
+    gap: 40px 20px;
+    padding-bottom: 48px;
+  }
+
+  .question {
+    grid-column: 1 / -1;
+    padding: 0;
+    font-size: clamp(22px, 6.2vw, 30px);
+    text-wrap: balance;
+  }
+
+  .contact {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .logo {
+    grid-column: 1 / -1;
+    grid-row: 4;
+    justify-self: center;
+    width: 180px;
+    margin: 0;
+  }
+
+  .list {
+    grid-row: 3;
+    margin: 0;
+  }
+
+  .legal {
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 64px 24px 0;
+  }
+}
+
+@media (width < 600px) {
+  .main {
+    grid-template-columns: 1.15fr 1fr;
+    column-gap: 12px;
+  }
+
+  .list {
+    font-size: min(15px, 3.75vw);
+  }
+}

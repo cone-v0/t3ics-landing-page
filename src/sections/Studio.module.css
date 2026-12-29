@@ -1,0 +1,160 @@
+.studio {
+  position: relative;
+  width: calc(1440 * var(--u));
+  max-width: 100%;
+  height: calc(765 * var(--u));
+  margin-inline: auto;
+  scroll-margin-top: 40px;
+}
+
+.frame {
+  position: absolute;
+  background: var(--white);
+  transition: rotate 0.5s var(--ease);
+}
+
+.portrait {
+  top: calc(98 * var(--u));
+  left: calc(67 * var(--u));
+  width: calc(448 * var(--u));
+  height: calc(547 * var(--u));
+  padding: calc(13 * var(--u));
+  rotate: -3deg;
+
+  --slot-label: calc(69.8 * var(--u));
+}
+
+.polaroid {
+  top: calc(319.3 * var(--u));
+  left: calc(427 * var(--u));
+  width: calc(304 * var(--u));
+  height: calc(368 * var(--u));
+  padding: calc(13 * var(--u)) calc(13 * var(--u)) calc(48 * var(--u));
+  rotate: 4deg;
+}
+
+.portrait:hover {
+  rotate: -1deg;
+}
+
+.polaroid:hover {
+  rotate: 1deg;
+}
+
+.studio .sticker {
+  position: absolute;
+  top: calc(210.9 * var(--u));
+  left: calc(409.6 * var(--u));
+  width: calc(238 * var(--u));
+}
+
+.copy {
+  position: absolute;
+  top: calc(215 * var(--u));
+  left: calc(726 * var(--u));
+  width: calc(690 * var(--u));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eyebrow {
+  font-size: calc(27 * var(--u));
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.title,
+.subtitle {
+  display: block;
+  white-space: nowrap;
+}
+
+.title {
+  margin-top: calc(10 * var(--u));
+  font-size: calc(79.6 * var(--u));
+  line-height: 0.85;
+  letter-spacing: -0.01em;
+}
+
+.subtitle {
+  margin-top: calc(-2 * var(--u));
+  font-size: calc(48 * var(--u));
+  line-height: 1;
+  padding-left: calc(2 * var(--u));
+  letter-spacing: 0.0035em;
+}
+
+.body {
+  width: calc(360 * var(--ui));
+  margin: calc(20 * var(--u)) 0 calc(21 * var(--u));
+  font-size: calc(15.3 * var(--ui));
+  line-height: 1.487;
+  letter-spacing: -0.003em;
+  text-wrap: balance;
+}
+
+@media (width < 900px) {
+  .studio {
+    --u: min(100vw / 740, 1px);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: auto;
+    height: auto;
+    padding: 72px var(--edge) 88px;
+    scroll-margin-top: 0;
+  }
+
+  .collage {
+    position: relative;
+    width: calc(740 * var(--u));
+    height: calc(610 * var(--u));
+  }
+
+  .portrait {
+    top: calc(20 * var(--u));
+    left: calc(46 * var(--u));
+  }
+
+  .polaroid {
+    top: calc(236 * var(--u));
+    left: calc(400 * var(--u));
+  }
+
+  .studio .sticker {
+    top: calc(118 * var(--u));
+    left: calc(396 * var(--u));
+    zoom: 1.12;
+  }
+
+  .copy {
+    position: static;
+    width: 100%;
+    margin-top: 44px;
+  }
+
+  .eyebrow {
+    font-size: clamp(20px, 5.6vw, 27px);
+  }
+
+  .title {
+    margin-top: 6px;
+    font-size: min(19vw, 104px);
+  }
+
+  .subtitle {
+    margin-top: 6px;
+    font-size: min(9.4vw, 60px);
+  }
+
+  .body {
+    width: auto;
+    max-width: 26em;
+    margin: 18px 0 26px;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}

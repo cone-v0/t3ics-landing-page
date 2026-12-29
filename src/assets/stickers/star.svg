@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-57 -57 114 114">
+  <defs>
+    <path id="flower" d="M-9.2 -40.2A9.2 9.2 0 1 1 9.2 -40.2A9.2 9.2 0 1 1 25.7 -32.2A9.2 9.2 0 1 1 37.1 -17.9A9.2 9.2 0 1 1 41.2 0A9.2 9.2 0 1 1 37.1 17.9A9.2 9.2 0 1 1 25.7 32.2A9.2 9.2 0 1 1 9.2 40.2A9.2 9.2 0 1 1 -9.2 40.2A9.2 9.2 0 1 1 -25.7 32.2A9.2 9.2 0 1 1 -37.1 17.9A9.2 9.2 0 1 1 -41.2 0A9.2 9.2 0 1 1 -37.1 -17.9A9.2 9.2 0 1 1 -25.7 -32.2A9.2 9.2 0 1 1 -9.2 -40.2Z"/>
+  </defs>
+  <use href="#flower" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+  <use href="#flower" fill="#ff9408"/>
+  <path fill="#0068ff" stroke="#0068ff" stroke-width="7" stroke-linejoin="round" d="M0 -27L8.1 -11.1L25.7 -8.3L13.1 4.3L15.9 21.8L0 13.8L-15.9 21.8L-13.1 4.3L-25.7 -8.3L-8.1 -11.1Z"/>
+  <path fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" d="m-7.5-2.6 3.4-7.2"/>
+</svg>

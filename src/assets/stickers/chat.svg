@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 100">
+  <defs>
+    <path id="bubble" d="M14.5 0h71A14.5 14.5 0 0 1 100 14.5v47.2a6.5 6.5 0 0 1-13 0v-1.3a3.8 3.8 0 0 0-7.1 0v19.1a5.95 5.95 0 0 1-11.9 0V60.4a3.6 3.6 0 0 0-6.9 0v.5a4.6 4.6 0 0 1-9.2 0v.6H33.7L9.2 84l4.2-22.5A14.5 14.5 0 0 1 0 47V14.5A14.5 14.5 0 0 1 14.5 0Z"/>
+  </defs>
+  <use href="#bubble" fill="#fff" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
+  <use href="#bubble" fill="#0068ff"/>
+  <circle cx="25" cy="31.2" r="9.06" fill="#fff"/>
+  <circle cx="49.6" cy="31.2" r="9.06" fill="#ff9408"/>
+  <circle cx="74.3" cy="31.2" r="9.06" fill="#ff5408"/>
+  <path fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" d="M10 20.1q1.1-8.5 10.9-9.9"/>
+</svg>
