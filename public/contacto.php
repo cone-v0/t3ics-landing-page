@@ -78,14 +78,16 @@ try {
     $mail->Timeout = 20;
     $mail->CharSet = PHPMailer::CHARSET_UTF8;
 
-    $mail->setFrom($config['usuario'], 'The Icecream Studio · Web');
+    // El remitente que se ve es quien escribió, pero el mensaje sale del buzón del sitio: si
+    // saliera del correo del visitante, parecería falsificado y acabaría en spam.
+    $mail->setFrom($config['usuario'], "$name ($contact)");
     foreach ((array) $config['para'] as $recipient) {
         $mail->addAddress($recipient);
     }
     if (PHPMailer::validateAddress($contact)) {
         $mail->addReplyTo($contact, $name);
     }
-    $mail->Subject = "Nuevo mensaje de $name";
+    $mail->Subject = "Nuevo mensaje de $name ($contact)";
     $mail->Body = "Nombre: $name\nCorreo o WhatsApp: $contact\n\n$message\n";
     foreach ($files as [$filename, $path]) {
         $mail->addAttachment($path, $filename, PHPMailer::ENCODING_BASE64, PHPMailer::filenameToType($filename));

@@ -8,14 +8,15 @@
  */
 
 return [
-    // Correo que recibe los mensajes.
+    // Quién recibe los mensajes. Quién los escribe se toma solo de campo-contacto.
     'para' => '',
 
-    // Cuenta que los envía. Si la contraseña lleva ' o \, escríbelos como \' y \\.
+    // Buzón de tu dominio que usa el servidor para entregarlos, y su contraseña.
+    // Si la contraseña lleva ' o \, escríbelos como \' y \\.
     'usuario' => 'web@tudominio.com',
     'clave' => '',
 
-    // Servidor de salida: puerto 465 con SSL o 587 con STARTTLS.
+    // Servidor de ese buzón: puerto 465 con SSL o 587 con STARTTLS.
     'servidor' => 'mail.tudominio.com',
     'puerto' => 465,
 ];

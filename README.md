@@ -33,9 +33,10 @@ El formulario envía los mensajes a `contacto.php`, que los reenvía por correo 
 publica junto con el resto del sitio y necesita un hosting con PHP 7.4 o posterior. Para activarlo
 en cPanel:
 
-1. En Cuentas de correo electrónico, crea la cuenta que enviará los mensajes; por ejemplo,
-   `web@tudominio.com`.
-2. Copia `contacto-config.ejemplo.php` como `contacto-config.php` y escribe ahí esa cuenta, su
+1. En Cuentas de correo electrónico, crea el buzón que usará el servidor para entregar los mensajes;
+   por ejemplo, `web@tudominio.com`. Como remitente se verá el nombre y el contacto de quien escribió
+   y, si dejó su correo, la respuesta le llega directo.
+2. Copia `contacto-config.ejemplo.php` como `contacto-config.php` y escribe ahí ese buzón, su
    contraseña y la dirección que recibirá los mensajes. Git ignora la copia.
 3. En el Administrador de archivos, súbela a la carpeta que contiene a `public_html`, no adentro.
    Ahí nadie puede abrirla desde la web ni se pierde al actualizar el sitio.
