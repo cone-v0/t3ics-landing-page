@@ -27,6 +27,29 @@ import estudio from '../assets/photos/estudio.webp'
 
 Los proyectos usan `image: { src, alt }` dentro de cada elemento de `projects.items`.
 
+## Publicar
+
+Cada cambio que llega a `main` en GitHub se compila y se sube solo a Neubox por FTP cifrado. Para
+repetir la publicación sin cambios, usa Actions › Publicar en Neubox › Run workflow.
+
+Se prepara una sola vez:
+
+1. En cPanel › Dominios, mira la Raíz del documento de tu dominio: es la carpeta del sitio.
+2. En cPanel › Cuentas FTP, crea una cuenta solo para GitHub y pon esa carpeta en Directorio. Así
+   GitHub no puede entrar al resto del hosting.
+3. En GitHub, en Settings › Secrets and variables › Actions, agrega estos secretos:
+
+| Secreto | Valor |
+| --- | --- |
+| `FTP_SERVER` | El nombre del servidor, que aparece en la dirección de cPanel. Tu dominio no sirve: el certificado del FTP es del servidor |
+| `FTP_USERNAME` | El usuario completo; por ejemplo, `github@tudominio.com` |
+| `FTP_PASSWORD` | La contraseña de esa cuenta |
+
+Si algo falla, el registro de esa ejecución dice qué corregir. La publicación se detiene si la
+carpeta tiene otro sitio y nunca borra archivos del servidor: las versiones anteriores de `assets/`
+se quedan ahí hasta que las quites desde cPanel. `contacto-config.php` no pasa por GitHub; se sube a
+mano, como explica la sección siguiente.
+
 ## Formulario de contacto
 
 El formulario envía los mensajes a `contacto.php`, que los reenvía por correo con sus archivos. Se
@@ -38,12 +61,12 @@ en cPanel:
    y, si dejó su correo, la respuesta le llega directo.
 2. Copia `contacto-config.ejemplo.php` como `contacto-config.php` y escribe ahí ese buzón, su
    contraseña y la dirección que recibirá los mensajes. Git ignora la copia.
-3. En el Administrador de archivos, súbela a la carpeta que contiene a `public_html`, no adentro.
-   Ahí nadie puede abrirla desde la web ni se pierde al actualizar el sitio.
+3. En el Administrador de archivos, súbela a la carpeta que contiene a la del sitio, no adentro. Ahí
+   no se pierde al actualizar y, si el sitio está en `public_html`, nadie puede abrirla desde la web.
 4. Publica el sitio y manda un mensaje de prueba con un archivo.
 
 Si la página dice que no pudo enviar el mensaje, busca `contacto.php:` en el archivo `error_log` de
-`public_html` o, según el hosting, en la carpeta `logs` de tu cuenta:
+la carpeta del sitio o, según el hosting, en la carpeta `logs` de tu cuenta:
 
 | El registro dice | Qué hacer |
 | --- | --- |
@@ -79,6 +102,7 @@ actualizarlo, reemplaza sus archivos por los de la carpeta `src/` de la versión
 | `src/hooks/`, `src/lib/` | Scroll, puntero, validación y envío del formulario |
 | `src/styles/` | Colores, tipografías y estilos base |
 | `public/` | Lo que se publica tal cual: ícono y envío del formulario |
+| `.github/`, `scripts/` | Publicación automática en Neubox |
 
 El diseño está medido a 1440 px de ancho. En CSS, `var(--u)` equivale a un píxel de ese diseño y
 crece con la ventana; `var(--ui)` hace lo mismo para textos y controles, pero nunca baja de 1 px.
